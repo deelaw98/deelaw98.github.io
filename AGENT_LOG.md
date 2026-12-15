@@ -372,3 +372,102 @@ made in response.
   - every section becomes visible after scrolling;
   - no fade-in or transitions with reduced motion on;
   - no script errors.
+
+---
+
+## Entry 5: Fortune 1000 fix and third work item, "What I learned directing an AI coding agent"
+
+### Prompt
+
+> Step 4. First a small fix, then a new work item.
+>
+> 0. Fortune 1000 page fix: the rank-change chart (D5) shows 40
+>    technology companies, but there are 109 technology companies in
+>    the list (see the companies-by-sector treemap). The chart only
+>    includes technology companies that also had a rank the previous
+>    year (it uses a Prev Rank filter). Wherever the page mentions the
+>    40 companies, say they are the 40 technology companies that also
+>    had a previous-year rank, out of 109 technology companies on the
+>    list. Change nothing else on that page.
+>
+> 1. Add a blog-style work item. Write it in first person, from my
+>    point of view, about 500 to 800 words. Use only the real events
+>    below. Do not add events that did not happen, and do not invent
+>    numbers.
+>
+> Item: "What I learned directing an AI coding agent"
+> - One-line description: Lessons from building two data websites by
+>   directing Claude Code instead of writing the code myself.
+> - Context: In BDI 475 / ACCY 593 at Gies (Fall 2026) I built a public
+>   data website, "Which college town is the best deal?", that analyzes
+>   35,442 home sales, and then this portfolio. I used Claude Code on
+>   the web (Opus 5.5) and worked in small steps, one pull request per
+>   step, reviewing each pull request's changed files and checking the
+>   live site after each merge.
+> - Real lessons, with the real examples:
+>   1. Check the numbers yourself. The agent once said 6,400 rows were
+>      skipped for days on market; the data description sheet implied
+>      35,442 - 28,042 = 7,400, and the agent confirmed its arithmetic
+>      slip.
+>   2. Build an independent check. The agent wrote an answer key that
+>      computes every answer directly from the SQLite file, plus a
+>      check that recomputes everything from the website's data file.
+>      It planted errors on purpose to prove the check could fail.
+>   3. The agent cannot see everything. Its test environment could not
+>      load map tiles, so it missed that the live map showed
+>      "API KEY REQUIRED" on every tile; I found it on the live site and
+>      we switched to OpenStreetMap tiles.
+>   4. Good agents flag doubts instead of guessing. Two garage columns
+>      in the data disagreed (one was never blank, the other was blank
+>      on 12,225 rows); the agent asked me to decide.
+>   5. Tests catch hidden bugs. In a design round, the agent's new
+>      tests found that hovering a chart in Q1 to Q5 showed Q6's data
+>      in the tooltip, and it fixed it.
+>   6. Small steps keep control. One pull request per step made each
+>      change easy to review and gave a clear history.
+> - My view: I prefer the coding agent for building interactive
+>   websites. It works much faster than I could code by hand, so I
+>   spent my time analyzing results and checking numbers instead of
+>   doing slow, repetitive coding. In a Jupyter notebook I see every
+>   step myself, which is better for a quick one-off analysis, but a
+>   notebook cannot easily produce filters, a map, shareable links and
+>   dark mode.
+> - Link: https://deelaw98.github.io/college-town-home-sales/
+>
+> Build it as a readable article page in projects/ (good line length,
+> clear headings for each lesson) in the site's current style, and add
+> a card to the home page work grid with the tag "Technology". Add an
+> entry to AGENT_LOG.md. It must work on a phone. When the step is done,
+> check that no private files and no placeholder text are in the
+> changes, then merge the pull request into main yourself and tell me
+> what to check on the live site.
+
+### What was made in step 4
+
+- **Fix, `projects/fortune-1000-tableau.html`:** the three places that mention the 40
+  companies in the rank-change chart now say they are the 40 technology companies that
+  also had a previous-year rank, out of 109 technology companies on the list. These are
+  the image's alt text, the caption and the "main thing to notice" sentence. Nothing else
+  on the page changed.
+- **`projects/directing-an-ai-coding-agent.html`:** the article.
+  - About 720 words, written in first person.
+  - An introduction with the context, six numbered lesson headings, each with its real
+    example, and a "My view" section.
+  - It ends with links to the college-town website and its project page.
+  - It uses only the events and numbers given in the prompt. Short sentences about why
+    each lesson matters are the author's reflections, not new events.
+- **Article layout:** new styles in `assets/css/style.css`.
+  - A reading column of about 70 characters per line, slightly larger body text and
+    numbered lesson badges.
+  - A "See the work" box at the end. On narrow phones its buttons go full width.
+- **`images/ai-agent-lessons-card.svg`:** a title graphic for the home page card, since
+  no screenshot was supplied.
+  - It shows the article title and two lines taken from the article ("6 lessons, one
+    pull request per step" and "check the numbers yourself").
+  - The small line chart is decoration, not data.
+- **`index.html`:** third card, with the tag "Technology".
+- **Checks:** at 320px and 1280px in a headless browser, in both themes.
+  - No sideways scrolling, and all images load.
+  - The card opens the article.
+  - Every section becomes visible after scrolling.
+  - The article measures about 70 characters per line on desktop.

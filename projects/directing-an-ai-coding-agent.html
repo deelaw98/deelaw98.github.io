@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What I learned directing an AI coding agent | Waleed Almahamood</title>
+  <meta name="description" content="Lessons from building two data websites by directing Claude Code instead of writing the code myself.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f17">
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.className = "js";
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      root.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-brand" href="../index.html">Waleed Almahamood</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <section class="hero">
+        <div class="container">
+          <a class="back-link" href="../index.html#work">&larr; All work</a>
+          <span class="eyebrow">Article</span>
+          <h1>What I learned directing an AI coding agent</h1>
+          <p class="lead">
+            Lessons from building two data websites by directing Claude Code instead of writing
+            the code myself.
+          </p>
+
+          <dl class="project-meta">
+            <div>
+              <dt>Course</dt>
+              <dd>BDI 475 / ACCY 593, Gies College of Business</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>Fall 2026</dd>
+            </div>
+            <div>
+              <dt>Tool</dt>
+              <dd>Claude Code on the web (Opus 5.5)</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="article-body">
+            <p class="article-intro">
+              This semester, in BDI 475 / ACCY 593 at the Gies College of Business, I built two
+              websites without writing the code myself. The first was a public data website,
+              <a href="https://deelaw98.github.io/college-town-home-sales/" rel="noopener" target="_blank">"Which college town is the best deal?"</a>,
+              which analyzes 35,442 home sales. The second is this portfolio. For both, I directed
+              Claude Code on the web (Opus 5.5): I described what I wanted, the agent wrote the
+              code, and I reviewed the result.
+            </p>
+            <p>
+              I worked in small steps, one pull request per step. For each pull request I reviewed
+              the changed files, and after each merge I checked the live site. Here are six lessons
+              from that process, each with a real example.
+            </p>
+
+            <h2><span class="lesson-number">1</span> Check the numbers yourself</h2>
+            <p>
+              An agent can write working code and still get a number wrong when it explains what it
+              did. At one point the agent said 6,400 rows were skipped for days on market. The data
+              description sheet implied a different number: 35,442 &minus; 28,042 = 7,400. I asked
+              about it, and the agent confirmed it had made an arithmetic slip.
+            </p>
+            <p>
+              The fix was small, but if I had trusted the summary, a wrong number would have ended
+              up on a public page. Now I treat every number the agent reports as something to
+              check, not something to accept.
+            </p>
+
+            <h2><span class="lesson-number">2</span> Build an independent check</h2>
+            <p>
+              Checking numbers one by one does not scale to a whole report. So the agent wrote an
+              answer key that computes every answer directly from the SQLite file, separately from
+              the website's own code. It also wrote a check that recomputes everything from the
+              website's data file, so the two could be compared.
+            </p>
+            <p>
+              To prove that the check could actually fail, the agent planted errors on purpose and
+              confirmed the check caught them. A check that has never failed tells you very little.
+              One that has been shown to catch mistakes is one you can trust.
+            </p>
+
+            <h2><span class="lesson-number">3</span> The agent cannot see everything</h2>
+            <p>
+              The agent tests its work in its own environment, and that environment has limits. Its
+              test environment could not load map tiles, so it missed that the map on the live site
+              showed "API KEY REQUIRED" on every tile. I found it by opening the live site myself,
+              and we switched to OpenStreetMap tiles.
+            </p>
+            <p>
+              This is why I checked the live site after every merge. The agent's tests can only
+              cover what the agent can see.
+            </p>
+
+            <h2><span class="lesson-number">4</span> Good agents flag doubts instead of guessing</h2>
+            <p>
+              Two garage columns in the data disagreed. One was never blank; the other was blank on
+              12,225 rows. The agent could have quietly picked one. Instead, it explained the
+              conflict and asked me to decide.
+            </p>
+            <p>
+              That was the right call. Choosing which column to trust is a judgment about the data,
+              and that judgment belongs to the analyst. I learned to value an agent that stops and
+              asks over one that always sounds confident.
+            </p>
+
+            <h2><span class="lesson-number">5</span> Tests catch hidden bugs</h2>
+            <p>
+              In one design round, the agent added new tests. They found a bug that was easy to
+              miss: hovering over a chart in Q1 to Q5 showed Q6's data in the tooltip. The agent
+              fixed it.
+            </p>
+            <p>
+              A person skimming the page could easily overlook an error like this, because it only
+              appeared when hovering over a chart. Automated tests are good at finding exactly this
+              kind of quiet mistake.
+            </p>
+
+            <h2><span class="lesson-number">6</span> Small steps keep control</h2>
+            <p>
+              One pull request per step made each change small enough to review properly, and it
+              gave the project a clear history of how the site was built. I used the same approach
+              for this portfolio.
+            </p>
+
+            <h2>My view: coding agent or Jupyter notebook?</h2>
+            <p>
+              For building interactive websites, I prefer working with a coding agent. It works much
+              faster than I could code by hand, so I spent my time analyzing results and checking
+              numbers instead of doing slow, repetitive coding.
+            </p>
+            <p>
+              A Jupyter notebook still has its place. In a notebook I see every step myself, which
+              is better for a quick one-off analysis. But a notebook cannot easily produce filters,
+              a map, shareable links and dark mode, the features that make a data website useful
+              to someone else.
+            </p>
+            <p>
+              The biggest lesson is that directing an agent does not mean handing over
+              responsibility. The agent writes the code, but I am still the one who checks that the
+              numbers are right.
+            </p>
+
+            <div class="article-links">
+              <p class="article-links-title">See the work</p>
+              <div class="button-row">
+                <a class="button" href="https://deelaw98.github.io/college-town-home-sales/" rel="noopener" target="_blank">Visit the college-town website</a>
+                <a class="button button-secondary" href="college-town-home-sales.html">Read the project page</a>
+              </div>
+            </div>
+
+            <p><a class="back-link" href="../index.html#work">&larr; Back to all work</a></p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Waleed Almahamood</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/waleedalmahmood" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="mailto:wal.almahmood@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
