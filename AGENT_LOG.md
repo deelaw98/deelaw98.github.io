@@ -187,3 +187,97 @@ made in response.
 - Checked at phone width (320px) and desktop width (1280px) in a headless browser: no
   sideways scrolling, all images load, the card opens the project page, and the phone menu
   works on the project page.
+
+---
+
+## Entry 3: Second work item, "Fortune 1000 (2021): Profit, Size and Sectors in Tableau"
+
+### Prompt
+
+> Step 3: add the second work item. I attached 6 screenshots of
+> worksheets from my Tableau Public workbook (D1, D5, D7, D9, D10, D15).
+> Crop the Tableau menus, side panels, sheet tabs and status bar out of
+> each image so only the chart (with its title, labels and axes) is
+> left, and put them in images/, compressed for the web. Use only what
+> is readable in the images and the facts below. Do not invent numbers,
+> companies or findings.
+>
+> Facts about the data:
+> - Revenue, profit and market value are in millions of US dollars. An
+>   axis value of "80K" means $80,000 million (about $80 billion).
+>   Always write values in millions or billions of dollars.
+> - Fortune ranks companies by revenue: rank 1 is the largest company
+>   by revenue.
+> - Profit margin is a decimal in the chart (0.30 = 30%). Write it as a
+>   percentage.
+> - Rank change: a positive value means the company moved up the list
+>   compared with the previous year.
+> - Totals from Tableau's status bar: the employee treemap (D7) covers
+>   34,615,976 employees in total, and the companies treemap (D10)
+>   covers all 1,000 companies.
+> - Some small treemap boxes in D7 and D10 have no label. Do not guess
+>   which sectors they are; only name sectors whose labels are visible.
+>
+> Item: "Fortune 1000 (2021): Profit, Size and Sectors in Tableau"
+> - One-line description: Tableau visualizations of the 2021 Fortune
+>   1000 companies, comparing profit, employees, sectors and profit
+>   margin.
+> - Course: BDI 475 / ACCY 593 (Introduction to Data Analytics
+>   Applications in Business), Gies College of Business, Fall 2026,
+>   Case Study 5. Individual assignment.
+> - What I did: I built 12 worksheets in Tableau Public from the
+>   Fortune 1000 (2021) dataset, using Top N and context filters, null
+>   filters, a calculated field for profit margin, and bar charts,
+>   treemaps, a pie chart and a scatter plot. This page shows six of
+>   them:
+>   - D1 Top 20 Profit (bar chart)
+>   - D5 Rank Change Technology (bar chart, technology sector)
+>   - D7 Employees by Sector (treemap)
+>   - D9 Avg Profit by Sector (bar chart)
+>   - D10 Companies by Sector (treemap)
+>   - D15 Profit Margin Top 100 (scatter plot of profit margin against
+>     rank for the top 100 companies)
+> - Tools: Tableau Public, Fortune 1000 (2021) dataset provided in the
+>   course.
+>
+> Build a project page in projects/ that stands on its own: for each
+> chart, a short heading, the image, and one or two sentences saying
+> what the chart shows and the main thing a viewer should notice, using
+> only values readable in the image. Give the charts clear titles (not
+> "D1", "D5"...). Do not add the .twbx file to the repository. Add a
+> card for the item to the home page work grid (use D1 as the card
+> image). It must work on a phone (images scale down, nothing scrolls
+> sideways). Add an entry to AGENT_LOG.md.
+>
+> When the step is done, check that no private files (resume, photos of
+> other people, addresses, phone numbers, keys) and no placeholder text
+> are in the changes, then merge the pull request into main yourself and
+> tell me what to check on the live site.
+
+### What was made in step 3
+
+- `images/fortune-1000-*.webp`: six chart images (about 20 to 30 KB each). The Tableau
+  menus, side panels, sheet tabs, status bar and Windows taskbar are cropped off. The
+  colour legends of the two treemaps are also cropped, because they sat in Tableau's grey
+  side panel; the treemap boxes carry their own labels. `fortune-1000-card.webp` is the
+  D1 chart padded with white to 16:9 for the home page card.
+- `projects/fortune-1000-tableau.html`: the project page. It has course details, what I
+  did, a "How to read the numbers" list (units, rank, rank change, margin as a
+  percentage), and six chart sections with clear titles:
+  1. The 20 most profitable companies (D1)
+  2. Technology companies: who moved up or down the ranking (D5)
+  3. Where the employees are: employees by sector (D7)
+  4. Average profit per company, by sector (D9)
+  5. How many companies are in each sector (D10)
+  6. Profit margin against rank for the top 100 companies (D15)
+  Exact numbers come from the labels printed in the charts and the totals in the prompt.
+  Values read from bar lengths or point positions are written as "about", "just over" or
+  "more than". Counts (20 companies, 40 technology companies, 21 sectors, 21 up / 16
+  down, three margins above 30%) were counted from the images. No unlabelled treemap
+  box is named. Each chart links to its full-size image.
+- `index.html`: second card in the Work grid.
+- `assets/css/style.css`: spacing for chart sections and a narrower figure for the
+  square scatter plot.
+- No `.twbx` file was added.
+- Checked at 320px and 1280px in a headless browser: no sideways scrolling, all images
+  load, the card opens the page, and the phone menu works.
