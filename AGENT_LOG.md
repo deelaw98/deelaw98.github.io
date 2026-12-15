@@ -281,3 +281,94 @@ made in response.
 - No `.twbx` file was added.
 - Checked at 320px and 1280px in a headless browser: no sideways scrolling, all images
   load, the card opens the page, and the phone menu works.
+
+---
+
+## Entry 4: Design round 1, dark and modern restyle
+
+### Prompt
+
+> Design round 1: the site looks too plain. Restyle the whole site
+> before we add more items, so every future project page uses the new
+> look. Do not change any text content or facts.
+>
+> Style direction: dark and modern, for tech, data and analytics
+> employers.
+> - A dark background (near-black or deep charcoal, not pure black)
+>   with one bright accent color (electric blue or green) used
+>   consistently for links, buttons, tags and highlights. Text must
+>   stay easy to read (good contrast).
+> - A strong hero section on the home page: my name large, a one-line
+>   headline about business analytics and finance, and two buttons
+>   (View my work, Contact).
+> - Large bold headings with a clear type scale, using a modern Google
+>   Font pairing (one for headings, one for body text).
+> - Project cards on slightly lighter dark surfaces with rounded
+>   corners and soft shadows or a subtle glow, each with an image,
+>   title, one-line description and a small tag (for example "Data
+>   analytics", "Tableau", "Writing"), with a smooth hover effect.
+> - Subtle animations only (for example sections fading in on scroll,
+>   cards lifting on hover). Keep them light, and turn them off for
+>   visitors who prefer reduced motion.
+> - Generous spacing, a sticky navigation bar, and a simple footer with
+>   LinkedIn and email links.
+> - Dark mode is the default, with a toggle to a light mode that
+>   remembers the choice. Both modes must look finished.
+> If I attached reference screenshots, follow their overall feel
+> (layout, spacing, colors) but do not copy their text, images, logos
+> or code.
+>
+> It must work on a phone (no sideways scrolling, readable text,
+> working menu). Add an entry to AGENT_LOG.md. When the step is done,
+> check that no private files and no placeholder text are in the
+> changes, then merge the pull request into main yourself and tell me
+> what to check on the live site.
+
+(No reference screenshots were attached.)
+
+### What was made in design round 1
+
+- `assets/css/style.css`, rewritten. Every page, including future project pages, gets the
+  new look from this one file, using the same class names as before.
+  - Colours: dark theme with a deep navy-charcoal background (`#0b0f17`), slightly lighter
+    card surfaces and one electric-blue accent (`#4f9cff`) for links, buttons, tags,
+    labels, list markers and highlights. The light theme uses the same layout with a
+    deeper blue (`#1a5fd6`) so it keeps its contrast. All text and background pairs pass
+    WCAG AA; the lowest is 5.4:1.
+  - Fonts: Space Grotesk for headings and Inter for body text, both from Google Fonts,
+    with a clear type scale. The home page name is the largest text on the site.
+  - Hero: a soft blue glow and a faint data-grid pattern behind it.
+  - Cards: lighter dark surfaces, rounded corners, a soft shadow, and a small accent tag.
+    On hover they lift, glow slightly, zoom the image a little and turn the title blue.
+  - Project pages: course details in small panels, key findings as cards with an accent
+    edge, and chart images with rounded corners and shadows.
+  - Navigation and footer: a sticky, slightly see-through navigation bar, and footer
+    links (LinkedIn and Email) shown as pill buttons.
+- `assets/js/main.js`:
+  - Light/dark toggle. The choice is saved in `localStorage` and the icon and label
+    update.
+  - Sections fade in as they scroll into view, with nothing hidden that is already on
+    screen. The fade is skipped entirely for visitors who prefer reduced motion, and
+    other animations and transitions are turned off for them in the CSS.
+  - The mobile menu still works as before.
+- All four pages: an inline script in `<head>` applies the saved theme before the page
+  draws (dark by default, so there is no flash), plus the theme button in the navigation
+  bar and the new font link.
+- Home page:
+  - The hero shows the name large, with "Hi, I'm" above it.
+  - The new one-line headline, "Business analytics, with a background in finance.", is
+    built only from existing facts (the MSBA program and the finance background).
+  - The buttons now read "View my work" and "Contact". Contact goes to the Contact
+    section of the About page, which now has the anchor `#contact`.
+  - Card tags: "Data analytics" for the college-town project and "Tableau" for the
+    Fortune 1000 project.
+  - No other text or facts changed.
+- `README.md`: fonts, themes and the script's jobs updated.
+- Checked in a headless browser at 320px (iPhone SE and Galaxy S9+), 390px and 1280px,
+  in both themes, on all four pages:
+  - no sideways scrolling, and the menu button stays on the same row as the name;
+  - the menu opens and goes to the right page;
+  - the saved theme carries across pages;
+  - every section becomes visible after scrolling;
+  - no fade-in or transitions with reduced motion on;
+  - no script errors.

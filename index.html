@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Waleed Almahamood | Business Analytics Portfolio</title>
   <meta name="description" content="Portfolio of Waleed Almahamood, MSBA student at Gies College of Business, University of Illinois Urbana-Champaign, with a background in finance.">
-  <script>document.documentElement.className = "js";</script>
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f17">
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.className = "js";
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      root.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -26,14 +35,19 @@
         <li><a href="index.html#work">Work</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero hero-home">
       <div class="container">
         <span class="eyebrow">Business Analytics Portfolio</span>
-        <h1>Hi, I'm Waleed Almahamood.</h1>
+        <h1 class="hero-title"><span class="hero-greeting">Hi, I'm</span> Waleed Almahamood.</h1>
+        <p class="hero-headline">Business analytics, with a background in finance.</p>
         <p class="lead">
           I'm a Master of Science in Business Analytics (MSBA) student at the Gies College of
           Business, University of Illinois Urbana-Champaign, with a background in finance.
@@ -41,8 +55,8 @@
           storytelling, pricing analytics, and using AI coding agents to build data products.
         </p>
         <div class="button-row">
-          <a class="button" href="#work">See my work</a>
-          <a class="button button-secondary" href="about.html">About me</a>
+          <a class="button" href="#work">View my work</a>
+          <a class="button button-secondary" href="about.html#contact">Contact</a>
         </div>
       </div>
     </section>
@@ -57,6 +71,7 @@
             <img class="card-image" src="images/college-town-sales-by-month.webp" width="1200" height="675" loading="lazy"
                  alt="Line chart of home sales per month near 11 university campuses, March 2023 to March 2026.">
             <div class="card-body">
+              <span class="card-tag">Data analytics</span>
               <h3 class="card-title">Which college town is the best deal?</h3>
               <p class="card-text">An interactive website analyzing 35,442 home sales near 11 university campuses, built by directing an AI coding agent.</p>
             </div>
@@ -65,6 +80,7 @@
             <img class="card-image" src="images/fortune-1000-card.webp" width="1200" height="675" loading="lazy"
                  alt="Tableau bar chart of the 20 most profitable Fortune 1000 companies in 2021, led by Berkshire Hathaway.">
             <div class="card-body">
+              <span class="card-tag">Tableau</span>
               <h3 class="card-title">Fortune 1000 (2021): Profit, Size and Sectors in Tableau</h3>
               <p class="card-text">Tableau visualizations of the 2021 Fortune 1000 companies, comparing profit, employees, sectors and profit margin.</p>
             </div>
@@ -72,7 +88,7 @@
           <!--
             To add a project, copy the card above and change the link
             (projects/NAME.html), the image (images/NAME.webp), the alt text,
-            the title and the one-line description.
+            the tag, the title and the one-line description.
           -->
         </div>
       </div>
