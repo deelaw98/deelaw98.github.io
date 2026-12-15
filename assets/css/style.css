@@ -506,6 +506,30 @@ a.card:hover {
   margin-top: 1.5rem;
 }
 
+/* Chart sections on project pages */
+
+.chart-list {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.chart-block > h2 {
+  margin-bottom: 1rem;
+}
+
+.chart-block > p {
+  max-width: 48rem;
+  margin-top: 1rem;
+}
+
+.chart-block .figure a {
+  display: block;
+}
+
+.figure-narrow {
+  max-width: 640px;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {

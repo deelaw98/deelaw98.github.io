@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fortune 1000 (2021): Profit, Size and Sectors in Tableau | Waleed Almahamood</title>
+  <meta name="description" content="Tableau visualizations of the 2021 Fortune 1000 companies, comparing profit, employees, sectors and profit margin.">
+  <script>document.documentElement.className = "js";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-brand" href="../index.html">Waleed Almahamood</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <section class="hero">
+        <div class="container">
+          <a class="back-link" href="../index.html#work">&larr; All work</a>
+          <span class="eyebrow">Data visualization project</span>
+          <h1>Fortune 1000 (2021): Profit, Size and Sectors in Tableau</h1>
+          <p class="lead">
+            Tableau visualizations of the 2021 Fortune 1000 companies, comparing profit,
+            employees, sectors and profit margin.
+          </p>
+
+          <dl class="project-meta">
+            <div>
+              <dt>Course</dt>
+              <dd>BDI 475 / ACCY 593 (Introduction to Data Analytics Applications in Business), Gies College of Business</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>Fall 2026, Case Study 5</dd>
+            </div>
+            <div>
+              <dt>Type</dt>
+              <dd>Individual assignment</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container prose">
+          <h2>What I did</h2>
+          <p>
+            I built 12 worksheets in Tableau Public from the Fortune 1000 (2021) dataset. I used
+            Top N and context filters, null filters, a calculated field for profit margin, and
+            bar charts, treemaps, a pie chart and a scatter plot. This page shows six of them.
+          </p>
+
+          <h2>How to read the numbers</h2>
+          <ul>
+            <li>
+              Revenue and profit in the data are in millions of US dollars. An axis value of
+              "80K" means $80,000 million, about $80 billion.
+            </li>
+            <li>Fortune ranks companies by revenue: rank 1 is the largest company by revenue.</li>
+            <li>A positive rank change means the company moved up the list compared with the previous year.</li>
+            <li>Profit margin is shown as a decimal in the chart: 0.30 means 30%.</li>
+            <li>Where values are read from the length of a bar or the position of a point, they are approximate.</li>
+            <li>Tap or click a chart to open it at full size.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="chart-list">
+
+            <section class="chart-block" aria-labelledby="chart-1">
+              <h2 id="chart-1">1. The 20 most profitable companies</h2>
+              <figure class="figure">
+                <a href="../images/fortune-1000-top-20-profit.webp">
+                  <img src="../images/fortune-1000-top-20-profit.webp" width="1200" height="593" loading="lazy"
+                       alt="Horizontal bar chart of profit for the top 20 companies, from Berkshire Hathaway (just over 80K) down to Visa (about 12K).">
+                </a>
+                <figcaption>Bar chart: profit of the top 20 companies by profit.</figcaption>
+              </figure>
+              <p>
+                Berkshire Hathaway leads with just over $80 billion in profit, well ahead of Apple
+                (about $55 billion) and Microsoft (just under $40 billion).
+                <strong>The main thing to notice:</strong> after the top few, profits drop off
+                quickly. Fourteen of the 20 companies, from Intel down to Visa, earned between about
+                $12 billion and $21 billion.
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="chart-2">
+              <h2 id="chart-2">2. Technology companies: who moved up or down the ranking</h2>
+              <figure class="figure">
+                <a href="../images/fortune-1000-tech-rank-change.webp">
+                  <img src="../images/fortune-1000-tech-rank-change.webp" width="1200" height="785" loading="lazy"
+                       alt="Diverging bar chart of rank change for 40 technology companies, from Adobe (about +54) at the top to Western Digital (about -46) at the bottom.">
+                </a>
+                <figcaption>Bar chart: change in Fortune rank for 40 companies in the technology sector.</figcaption>
+              </figure>
+              <p>
+                Adobe moved up the most (more than 50 places), followed by Salesforce (about 50).
+                Western Digital and Lam Research fell the most (more than 40 places each).
+                <strong>The main thing to notice:</strong> 21 of the 40 companies moved up and 16
+                moved down; IBM, eBay and Dell Technologies show little or no change.
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="chart-3">
+              <h2 id="chart-3">3. Where the employees are: employees by sector</h2>
+              <figure class="figure">
+                <a href="../images/fortune-1000-employees-by-sector.webp">
+                  <img src="../images/fortune-1000-employees-by-sector.webp" width="1182" height="788" loading="lazy"
+                       alt="Treemap of total employees by sector. The largest box is Retailing with 6,884,410 employees, followed by Technology (3,677,283), Financials (3,572,546) and Health Care (3,160,001).">
+                </a>
+                <figcaption>
+                  Treemap: total employees by sector, 34,615,976 employees in all. Some small boxes
+                  have no label in the chart.
+                </figcaption>
+              </figure>
+              <p>
+                Retailing employs 6,884,410 people, almost twice as many as the next sector,
+                Technology (3,677,283), followed by Financials (3,572,546) and Health Care (3,160,001).
+                <strong>The main thing to notice:</strong> Retailing alone accounts for about 20% of
+                the 34,615,976 employees in the chart.
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="chart-4">
+              <h2 id="chart-4">4. Average profit per company, by sector</h2>
+              <figure class="figure">
+                <a href="../images/fortune-1000-avg-profit-by-sector.webp">
+                  <img src="../images/fortune-1000-avg-profit-by-sector.webp" width="1200" height="615" loading="lazy"
+                       alt="Horizontal bar chart of average profit by sector, from Telecommunications (about 3,200) down to Materials (about 220).">
+                </a>
+                <figcaption>Bar chart: average profit per company in each of 21 sectors.</figcaption>
+              </figure>
+              <p>
+                Telecommunications has the highest average profit, about $3.2 billion per company,
+                followed by Financials and Technology (about $2.5 billion each) and Health Care
+                (about $2.2 billion). Materials, Wholesalers and Engineering &amp; Construction are
+                lowest, at under $300 million.
+                <strong>The main thing to notice:</strong> four sectors average more than $2 billion;
+                every other sector averages about $1.25 billion or less.
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="chart-5">
+              <h2 id="chart-5">5. How many companies are in each sector</h2>
+              <figure class="figure">
+                <a href="../images/fortune-1000-companies-by-sector.webp">
+                  <img src="../images/fortune-1000-companies-by-sector.webp" width="1182" height="788" loading="lazy"
+                       alt="Treemap of the number of companies by sector. Financials is the largest box with 162 companies, followed by Energy (109) and Technology (109).">
+                </a>
+                <figcaption>
+                  Treemap: number of companies by sector, covering all 1,000 companies. Some small
+                  boxes have no label in the chart.
+                </figcaption>
+              </figure>
+              <p>
+                Financials has the most companies (162), followed by Energy and Technology (109 each),
+                Retailing (75) and Health Care (71).
+                <strong>The main thing to notice:</strong> compared with the employee treemap above,
+                Financials has more than twice as many companies as Retailing (162 against 75), but
+                Retailing employs almost twice as many people (6,884,410 against 3,572,546).
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="chart-6">
+              <h2 id="chart-6">6. Profit margin against rank for the top 100 companies</h2>
+              <figure class="figure figure-narrow">
+                <a href="../images/fortune-1000-profit-margin-top-100.webp">
+                  <img src="../images/fortune-1000-profit-margin-top-100.webp" width="908" height="926" loading="lazy"
+                       alt="Scatter plot of profit margin (vertical axis, from -0.05 to above 0.30) against Fortune rank (horizontal axis, 1 to 100) for the top 100 companies. The points are spread widely with no clear trend.">
+                </a>
+                <figcaption>Scatter plot: profit margin (as a decimal) against Fortune rank, one point per company.</figcaption>
+              </figure>
+              <p>
+                Most of the top 100 companies have a profit margin between 0% and about 15%. Three
+                companies are above 30%, and a few are below zero, the lowest at about &minus;5%.
+                <strong>The main thing to notice:</strong> the points show no clear trend. Being
+                closer to rank 1, meaning more revenue, does not come with a higher profit margin.
+              </p>
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container prose">
+          <h2>Tools</h2>
+          <ul class="tag-list">
+            <li>Tableau Public</li>
+            <li>Fortune 1000 (2021) dataset, provided in the course</li>
+          </ul>
+
+          <p><a class="back-link" href="../index.html#work">&larr; Back to all work</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Waleed Almahamood</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/waleedalmahmood" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="mailto:wal.almahmood@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
