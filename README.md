@@ -20,7 +20,7 @@ Gies College of Business, University of Illinois Urbana-Champaign.
 | `projects/` | One page per work item (added one at a time) |
 | `assets/css/style.css` | Shared styles for every page |
 | `assets/js/main.js` | Shared script (mobile menu, footer year) |
-| `assets/img/` | Card and project images (added with each project) |
+| `images/` | Card and project images (compressed WebP) |
 | `AGENT_LOG.md` | Log of the prompts given to the AI coding agent and what it made |
 
 ## Preview locally
