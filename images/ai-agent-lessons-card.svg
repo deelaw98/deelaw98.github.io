@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="What I learned directing an AI coding agent: six lessons">
+  <defs>
+    <radialGradient id="glow" cx="0.85" cy="0.05" r="0.9">
+      <stop offset="0" stop-color="#4f9cff" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#4f9cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#0b0f17"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g font-family="Space Grotesk, Inter, Segoe UI, Helvetica, Arial, sans-serif">
+    <rect x="80" y="96" width="40" height="4" rx="2" fill="#4f9cff"/>
+    <text x="136" y="106" fill="#4f9cff" font-size="26" font-weight="600" letter-spacing="3">ARTICLE</text>
+    <text x="80" y="230" fill="#e8edf7" font-size="76" font-weight="700" letter-spacing="-2">What I learned</text>
+    <text x="80" y="320" fill="#e8edf7" font-size="76" font-weight="700" letter-spacing="-2">directing an AI</text>
+    <text x="80" y="410" fill="#e8edf7" font-size="76" font-weight="700" letter-spacing="-2">coding agent</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24">
+    <rect x="80" y="480" width="620" height="110" rx="14" fill="#131b2b" stroke="#243049"/>
+    <text x="108" y="525" fill="#4f9cff">&gt;</text>
+    <text x="136" y="525" fill="#a1acc2">6 lessons, one pull request per step</text>
+    <text x="108" y="565" fill="#4f9cff">&gt;</text>
+    <text x="136" y="565" fill="#a1acc2">check the numbers yourself</text>
+  </g>
+  <g fill="none" stroke="#4f9cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <polyline points="780,560 830,500 890,530 960,430 1030,460 1110,360"/>
+  </g>
+  <g fill="#4f9cff">
+    <circle cx="780" cy="560" r="7"/><circle cx="830" cy="500" r="7"/><circle cx="890" cy="530" r="7"/>
+    <circle cx="960" cy="430" r="7"/><circle cx="1030" cy="460" r="7"/><circle cx="1110" cy="360" r="7"/>
+  </g>
+</svg>
