@@ -9,7 +9,8 @@ Gies College of Business, University of Illinois Urbana-Champaign.
 
 - Plain HTML, CSS and JavaScript. There is no build step.
 - Published by GitHub Pages from the `main` branch, root folder.
-- Font: [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts.
+- Fonts: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (headings) and [Inter](https://fonts.google.com/specimen/Inter) (body) from Google Fonts.
+- Dark mode by default, with a light mode toggle in the navigation bar that remembers the choice.
 
 ## Structure
 
@@ -19,7 +20,7 @@ Gies College of Business, University of Illinois Urbana-Champaign.
 | `about.html` | About page |
 | `projects/` | One page per work item (added one at a time) |
 | `assets/css/style.css` | Shared styles for every page |
-| `assets/js/main.js` | Shared script (mobile menu, footer year) |
+| `assets/js/main.js` | Shared script (mobile menu, light/dark toggle, scroll fade-in, footer year) |
 | `images/` | Card and project images (compressed WebP) |
 | `AGENT_LOG.md` | Log of the prompts given to the AI coding agent and what it made |
 
