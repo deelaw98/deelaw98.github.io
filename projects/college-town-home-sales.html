@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which college town is the best deal? | Waleed Almahamood</title>
+  <meta name="description" content="An interactive website analyzing 35,442 home sales near 11 university campuses, built by directing an AI coding agent.">
+  <script>document.documentElement.className = "js";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-brand" href="../index.html">Waleed Almahamood</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <section class="hero">
+        <div class="container">
+          <a class="back-link" href="../index.html#work">&larr; All work</a>
+          <span class="eyebrow">Data analytics project</span>
+          <h1>Which college town is the best deal?</h1>
+          <p class="lead">
+            An interactive website analyzing 35,442 home sales near 11 university campuses,
+            built by directing an AI coding agent.
+          </p>
+
+          <dl class="project-meta">
+            <div>
+              <dt>Course</dt>
+              <dd>BDI 475 / ACCY 593 (Introduction to Data Analytics Applications in Business), Gies College of Business</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>Fall 2026</dd>
+            </div>
+            <div>
+              <dt>Type</dt>
+              <dd>Individual project</dd>
+            </div>
+          </dl>
+
+          <div class="button-row">
+            <a class="button" href="https://deelaw98.github.io/college-town-home-sales/" rel="noopener" target="_blank">View the live site</a>
+            <a class="button button-secondary" href="https://github.com/deelaw98/college-town-home-sales" rel="noopener" target="_blank">View the code on GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <figure class="figure">
+            <img src="../images/college-town-sales-by-month.webp" width="1200" height="675"
+                 alt="Line chart titled 'The busiest full month was June 2023, with 1,467 sales.' It shows the number of sales per month from March 2023 to March 2026, with peaks each summer and lows each winter.">
+            <figcaption>Sales per month, from the "Explore the sales" section of the site (desktop view).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container prose">
+          <h2>What it is</h2>
+          <p>
+            A one-page report that answers ten business questions (Q1 to Q10) about home prices,
+            speed of sale, property tax and distance to campus. Each question has a written answer
+            and a chart. The report also has an Insights section and an "Explore the sales"
+            section with filters.
+          </p>
+
+          <h2>Key findings</h2>
+          <ul class="finding-list">
+            <li><strong>Davis, CA</strong> has the highest median sale price: <strong>$889,000</strong>.</li>
+            <li>
+              <strong>Athens, GA</strong> has the largest gap between mean and median price
+              (<strong>32.8%</strong>), caused by a single <strong>$81,510,000</strong> sale.
+            </li>
+            <li>
+              <strong>University of Illinois Urbana-Champaign</strong> had the largest increase in
+              median price from 2024 to 2025 (<strong>+7.6%</strong>). Median prices fell around
+              UNC Chapel Hill (<strong>&minus;4.6%</strong>) and UC Davis (<strong>&minus;1.7%</strong>).
+            </li>
+            <li>
+              <strong>University of Georgia</strong> is the slowest market (median
+              <strong>27 days</strong> on market). Four campus areas tie for fastest at
+              <strong>7 days</strong>.
+            </li>
+            <li>
+              Property tax is highest relative to price around the
+              <strong>University of Illinois Urbana-Champaign (1.93%)</strong> and lowest around
+              <strong>Purdue (0.63%)</strong>.
+            </li>
+          </ul>
+
+          <h2>Features</h2>
+          <ul>
+            <li>Filters with live key numbers</li>
+            <li>An interactive map</li>
+            <li>A miles-to-campus range slider</li>
+            <li>Garage, basement and fireplace filters</li>
+            <li>Shareable links</li>
+            <li>Side-by-side comparison</li>
+            <li>A sortable table</li>
+            <li>Light and dark mode</li>
+          </ul>
+
+          <h2>What I did</h2>
+          <p>
+            I directed Claude Code on the web (model Opus 5.5) in one pull request per step,
+            then three design rounds.
+          </p>
+          <ul>
+            <li>Checked every number against an answer key computed independently from the SQLite file.</li>
+            <li>Reviewed each pull request.</li>
+            <li>Tested the live site on desktop and phone.</li>
+          </ul>
+          <p>
+            I caught problems such as a wrong count of skipped rows (6,400 instead of 7,400)
+            and a broken map basemap that showed "API KEY REQUIRED" on the live site.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <h2>On a phone</h2>
+          <div class="screenshot-grid">
+            <figure class="figure">
+              <img src="../images/college-town-phone-q1.webp" width="722" height="1376" loading="lazy"
+                   alt="Phone screenshot in dark mode: the report title 'Which college town is the best deal?', its introduction, and the start of Q1, which names Davis, CA as the city with the highest median sale price.">
+              <figcaption>The top of the report and Q1 (dark mode).</figcaption>
+            </figure>
+            <figure class="figure">
+              <img src="../images/college-town-phone-map.webp" width="722" height="1376" loading="lazy"
+                   alt="Phone screenshot in dark mode: a map of the United States with a marker for each city, followed by key numbers for the filtered sales: 29,542 sales, a median sale price of $451,000 and a median of 11 days on market.">
+              <figcaption>
+                "Explore the sales": the map and key numbers, with a price filter of
+                $250,000 to $5,000,000 set.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container prose">
+          <h2>Tools</h2>
+          <ul class="tag-list">
+            <li>Claude Code (Opus 5.5)</li>
+            <li>HTML / CSS / JavaScript</li>
+            <li>Chart.js</li>
+            <li>Leaflet with OpenStreetMap</li>
+            <li>Python and SQLite (for the checks)</li>
+            <li>GitHub Pages</li>
+          </ul>
+
+          <h2>Links</h2>
+          <ul>
+            <li>Live site: <a href="https://deelaw98.github.io/college-town-home-sales/" rel="noopener" target="_blank">deelaw98.github.io/college-town-home-sales</a></li>
+            <li>Code: <a href="https://github.com/deelaw98/college-town-home-sales" rel="noopener" target="_blank">github.com/deelaw98/college-town-home-sales</a></li>
+          </ul>
+
+          <h2>Data credit</h2>
+          <p>
+            College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte
+            Foundation Center for Business Emerging Technologies.
+          </p>
+
+          <p><a class="back-link" href="../index.html#work">&larr; Back to all work</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Waleed Almahamood</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/waleedalmahmood" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="mailto:wal.almahmood@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

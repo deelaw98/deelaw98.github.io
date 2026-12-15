@@ -98,3 +98,92 @@ made in response.
 - `.nojekyll`, `README.md` and this log.
 - Checked at phone width (375px) and desktop width in a headless browser:
   no horizontal overflow, and the menu button opens and closes the links.
+
+---
+
+## Entry 2: First work item, "Which college town is the best deal?"
+
+### Prompt
+
+> Step 2: add the first work item. I attached 3 screenshots of the site:
+> two from a phone (the top of the page with Q1, and the map with the key
+> numbers) and one from a desktop (the sales-per-month line chart). Use
+> them as the images (put them in an images/ folder, compressed for the
+> web). Crop the phone status bar and browser bar out of the screenshots.
+> Use the desktop line chart as the card image on the home page. The
+> phone map screenshot has a price filter of $250,000 to $5,000,000 set;
+> if you caption it, say so. Use only the facts below. Do not invent
+> anything.
+>
+> Item: "Which college town is the best deal?"
+> - One-line description: An interactive website analyzing 35,442 home
+>   sales near 11 university campuses, built by directing an AI coding
+>   agent.
+> - Course: BDI 475 / ACCY 593 (Introduction to Data Analytics
+>   Applications in Business), Gies College of Business, Fall 2026.
+>   Individual project.
+> - What it is: a one-page report that answers ten business questions
+>   (Q1 to Q10) about home prices, speed of sale, property tax and
+>   distance to campus, each with a written answer and a chart, plus an
+>   Insights section and an "Explore the sales" section with filters.
+> - What I did: I directed Claude Code on the web (model Opus 5.5) in
+>   one pull request per step, then three design rounds. I checked every
+>   number against an answer key computed independently from the SQLite
+>   file, reviewed each pull request, and tested the live site on
+>   desktop and phone. I caught problems such as a wrong count of
+>   skipped rows (6,400 instead of 7,400) and a broken map basemap that
+>   showed "API KEY REQUIRED" on the live site.
+> - Key findings (exact, from the live site):
+>   - Davis, CA has the highest median sale price, $889,000.
+>   - Athens, GA has the largest gap between mean and median (32.8%),
+>     caused by a single $81,510,000 sale.
+>   - University of Illinois Urbana-Champaign had the largest increase
+>     in median price from 2024 to 2025 (+7.6%); UNC Chapel Hill
+>     (-4.6%) and UC Davis (-1.7%) fell.
+>   - University of Georgia is the slowest market (median 27 days on
+>     market); four campus areas tie for fastest at 7 days.
+>   - Property tax is highest relative to price around the University
+>     of Illinois Urbana-Champaign (1.93%) and lowest around Purdue
+>     (0.63%).
+> - Features: filters with live key numbers, an interactive map,
+>   a miles-to-campus range slider, garage / basement / fireplace
+>   filters, shareable links, side-by-side comparison, sortable table,
+>   light and dark mode.
+> - Tools: Claude Code (Opus 5.5), HTML/CSS/JavaScript, Chart.js,
+>   Leaflet with OpenStreetMap, Python and SQLite for the checks,
+>   GitHub Pages.
+> - Links: live site https://deelaw98.github.io/college-town-home-sales/
+>   and code https://github.com/deelaw98/college-town-home-sales
+> - Data credit: College-town home sales dataset, version 1.0 (2026).
+>   University of Illinois-Deloitte Foundation Center for Business
+>   Emerging Technologies.
+>
+> Build a project page in projects/ that stands on its own (a viewer
+> understands the work without opening the links), and add a card for
+> it to the home page work grid. Remove the "Projects coming soon" text.
+> It must work on a phone. Add an entry to AGENT_LOG.md.
+>
+> When the step is done, check that no private files (resume, photos of
+> other people, addresses, phone numbers, keys) and no placeholder text
+> are in the changes, then merge the pull request into main yourself and
+> tell me what to check on the live site.
+
+### What was made in step 2
+
+- `images/`: three WebP images, about 130 KB in all:
+  - `college-town-sales-by-month.webp` (1200x675): the desktop line chart, cropped to the
+    chart card and padded to 16:9 so it fits the home page card without being cut off.
+  - `college-town-phone-q1.webp` and `college-town-phone-map.webp` (722x1376): the phone
+    screenshots with the status bar and browser bar cropped off.
+- `projects/college-town-home-sales.html`: the project page. It covers course, term and type;
+  what the site is; the key findings; the features; what I did; the phone screenshots; tools;
+  links; and the data credit. All text comes from the facts in the prompt. The map caption
+  says the $250,000 to $5,000,000 price filter is set.
+- `index.html`: the first card in the Work grid (chart image, title, one-line description)
+  replaces "Projects coming soon". A comment in the grid explains how to add the next card.
+- `assets/css/style.css`: styles for project pages (back link, course details, figures with
+  captions, findings list, phone screenshot grid).
+- `README.md`: images now live in `images/` (the plan in entry 1 said `assets/img/`).
+- Checked at phone width (320px) and desktop width (1280px) in a headless browser: no
+  sideways scrolling, all images load, the card opens the project page, and the phone menu
+  works on the project page.
