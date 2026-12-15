@@ -471,3 +471,65 @@ made in response.
   - The card opens the article.
   - Every section becomes visible after scrolling.
   - The article measures about 70 characters per line on desktop.
+
+---
+
+## Entry 6: Card graphic fix and fourth work item, "Industry weakness, or a Planet Fitness problem?"
+
+### Prompt (summary of the user's step 5 message)
+
+> Step 5. First a small fix, then a new work item.
+>
+> 0. Card fix: remove the decorative line chart from the "What I learned directing an AI
+>    coding agent" card graphic, because on a data portfolio it could look like a made-up
+>    chart. Keep the title graphic; if it needs a visual, use a simple non-data icon (for
+>    example a code or terminal symbol), never anything that looks like a chart. Do not
+>    change the article text.
+>
+> 1. New work item from 5 screenshots of the team's final slide deck (slides 1, 6, 7, 9
+>    and 10 of 10). Crop each image to one slide only, put them in images/ compressed for
+>    the web, and use only the facts given and what is readable in the slides.
+>    - Item: "Industry weakness, or a Planet Fitness problem?", BDI 513 (Innovation Data
+>      Storytelling), Gies, Fall 2026, team "Team Protein", final presentation December 9,
+>      2026.
+>    - Team: Ayush Dudi, Grace Requeno, Junwei Chang and Waleed Almahamood. My part:
+>      collected the numbers from the Q1 and Q3 2026 press releases with a source link
+>      for every number, and presented slides 6 and 7.
+>    - Content given: the decision-maker; the main finding (PLNT -30.9% after removing
+>      SPY, peers -3.9% to +9.2%, and the company's own reasons); three "not a January
+>      problem" points; the Xponential caution; the recommendation; nine sources (five
+>      with links); tools; and the AI disclosure.
+>    - Build a stand-alone project page with the five slides and short captions. Add a
+>      home page card tagged "Finance" using slide 9 as the image. It must work on a
+>      phone. Add a log entry, check for private files and placeholder text, merge, and
+>      say what to check.
+
+### What was made in step 5
+
+- **`images/ai-agent-lessons-card.svg`:** the decorative line chart and its dots are
+  removed. In their place is a terminal-window icon (a ">_" prompt). Nothing in the
+  graphic looks like a chart now. The article text is unchanged.
+- **`images/planet-fitness-slide-*.webp`:** five slides (1, 6, 7, 9, 10).
+  - Each is cropped to exactly one slide, without the neighbouring slides' edges, the
+    viewer's scroll bar or the page-number widget. On slide 6 a faint ghost of that
+    widget sat in the empty bottom-left margin, so it was painted over with the slide's
+    background colour.
+  - Each is 1400 px wide and about 50 to 80 KB.
+- **`projects/planet-fitness-data-story.html`:** the project page. It covers:
+  - the question and the decision-maker;
+  - the main finding, with three key-number tiles and the company's three reasons;
+  - the three "not a January problem" points as numbered cards;
+  - the Xponential caution in an amber box, and the recommendation;
+  - the five slides with captions that use only values readable in the slides (slides 6
+    and 7 marked "presented by me");
+  - the team credit and my part;
+  - all sources, with the five given links;
+  - tools and the AI disclosure.
+- **`assets/css/style.css`:** reusable callout boxes (normal and caution), key-number
+  tiles and numbered point cards. A caution colour was added for each theme.
+- **`index.html`:** fourth card, tagged "Finance", with slide 9 (the verdict) as its
+  image.
+- **Checks:** at 320px and 1280px in a headless browser, in both themes.
+  - No sideways scrolling, and all images load.
+  - The card opens the page.
+  - Every section becomes visible after scrolling.
