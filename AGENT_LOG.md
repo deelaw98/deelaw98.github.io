@@ -533,3 +533,52 @@ made in response.
   - No sideways scrolling, and all images load.
   - The card opens the page.
   - Every section becomes visible after scrolling.
+
+---
+
+## Entry 7: Fifth work item, "My MSBA journey: from finance to analytics"
+
+### Prompt (summary of the user's step 6 message)
+
+> Step 6: add a blog-style work item, written in first person in simple, clear English
+> (short sentences, no fancy words), about 400 to 600 words, using only the facts given.
+> Do not add events, numbers, people or feelings that are not in the list.
+>
+> - Item: "My MSBA journey: from finance to analytics".
+> - One-line description: "Why I joined the MSBA at Gies, what I learned this semester,
+>   and what was hard."
+> - Facts given: why I joined (finance background, moving into analytics, learning
+>   Python, SQL and Tableau); three things learned in Fall 2026 (Python, pandas and SQL in
+>   BDI 475; directing AI coding agents; teamwork on the Planet Fitness data story in
+>   BDI 513, a logistics data warehouse with team "Big Curry" in BADM 554, and a team
+>   pricing project in BADM 550); two challenges (learning to code, many deadlines at
+>   once), described only with general statements; and what's next (keeping options
+>   open, exploring roles where finance and data meet).
+> - Build a readable article page with the headings Why I joined, What I learned, What
+>   was hard and What's next, with links to my other project pages. Add a "Blog" card
+>   with a simple title graphic and a non-data icon (never anything that looks like a
+>   chart). Add a log entry. It must work on a phone. Check for private files and
+>   placeholder text, merge, and say what to check.
+
+### What was made in step 6
+
+- **`projects/msba-journey.html`:** the blog post.
+  - About 430 words, first person, short sentences.
+  - Sections: Why I joined; What I learned (three numbered parts); What was hard (two
+    parts); What's next.
+  - It links to the Fortune 1000, college-town, AI coding agent and Planet Fitness pages.
+    BADM 554 and BADM 550 have no pages yet, so they are not linked.
+  - The challenges use only general statements ("I worked in small steps", "I planned my
+    week around deadlines").
+  - The few added sentences are plain explanations with no new events, numbers, people
+    or feelings. For example, what Python, SQL and Tableau are, and what cleaning data
+    means.
+- **`images/msba-journey-card.svg`:** a title graphic in the site's style. It has a
+  "Blog" label, the title, the subtitle "Why I joined, what I learned, what was hard" and
+  a graduation cap icon. It contains no chart or data shape.
+- **`index.html`:** fifth card, tagged "Blog".
+- **`assets/css/style.css`:** small sub-headings with numbered badges inside articles.
+- **Checks:** at 320px and 1280px in a headless browser, in both themes.
+  - No sideways scrolling, and all images load.
+  - The card opens the page, and all internal links on the page work.
+  - Every section becomes visible after scrolling.
