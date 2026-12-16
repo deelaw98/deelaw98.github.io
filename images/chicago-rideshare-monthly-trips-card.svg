@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Line chart: rideshare trips per month in the Chicago sample, 2019 vs 2020. 2020 drops sharply from March and reaches its lowest point in April.">
+<rect width="1200" height="675" fill="#0b0f17"/>
+<g font-family="Space Grotesk, Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="80" y="70" width="40" height="4" rx="2" fill="#4f9cff"/>
+<text x="136" y="80" fill="#4f9cff" font-size="24" font-weight="600" letter-spacing="3">DATA ANALYTICS</text>
+<text x="80" y="140" fill="#e8edf7" font-size="46" font-weight="700" letter-spacing="-1">Chicago rideshare trips per month</text>
+</g><g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<line x1="150" x2="1080" y1="585.0" y2="585.0" stroke="#243049" stroke-width="1.5"/>
+<text x="134" y="593.0" fill="#a1acc2" font-size="22" text-anchor="end">0K</text>
+<line x1="150" x2="1080" y1="486.2" y2="486.2" stroke="#243049" stroke-width="1.5"/>
+<text x="134" y="494.2" fill="#a1acc2" font-size="22" text-anchor="end">25K</text>
+<line x1="150" x2="1080" y1="387.5" y2="387.5" stroke="#243049" stroke-width="1.5"/>
+<text x="134" y="395.5" fill="#a1acc2" font-size="22" text-anchor="end">50K</text>
+<line x1="150" x2="1080" y1="288.8" y2="288.8" stroke="#243049" stroke-width="1.5"/>
+<text x="134" y="296.8" fill="#a1acc2" font-size="22" text-anchor="end">75K</text>
+<line x1="150" x2="1080" y1="190.0" y2="190.0" stroke="#243049" stroke-width="1.5"/>
+<text x="134" y="198.0" fill="#a1acc2" font-size="22" text-anchor="end">100K</text>
+<text x="150.0" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Jan</text>
+<text x="234.5" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Feb</text>
+<text x="319.1" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Mar</text>
+<text x="403.6" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Apr</text>
+<text x="488.2" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">May</text>
+<text x="572.7" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Jun</text>
+<text x="657.3" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Jul</text>
+<text x="741.8" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Aug</text>
+<text x="826.4" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Sep</text>
+<text x="910.9" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Oct</text>
+<text x="995.5" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Nov</text>
+<text x="1080.0" y="621" fill="#a1acc2" font-size="22" text-anchor="middle">Dec</text>
+<polyline points="150.0,279.6 234.5,279.4 319.1,230.7 403.6,269.7 488.2,252.5 572.7,267.6 657.3,272.9 741.8,264.5 826.4,282.8 910.9,260.6 995.5,271.4 1080.0,271.2" fill="none" stroke="#4f9cff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.0" cy="279.6" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="234.5" cy="279.4" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="319.1" cy="230.7" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="403.6" cy="269.7" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="488.2" cy="252.5" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="572.7" cy="267.6" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="657.3" cy="272.9" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="741.8" cy="264.5" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="826.4" cy="282.8" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="910.9" cy="260.6" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="995.5" cy="271.4" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="1080.0" cy="271.2" r="7" fill="#4f9cff" stroke="#0b0f17" stroke-width="3"/>
+<text x="1098" y="280.2" fill="#e8edf7" font-size="26" font-weight="600">2019</text>
+<polyline points="150.0,283.8 234.5,274.0 319.1,405.0 403.6,535.2 488.2,523.3 572.7,497.7 657.3,473.9 741.8,470.4 826.4,465.5 910.9,452.7 995.5,488.2 1080.0,483.9" fill="none" stroke="#e76624" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.0" cy="283.8" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="234.5" cy="274.0" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="319.1" cy="405.0" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="403.6" cy="535.2" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="488.2" cy="523.3" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="572.7" cy="497.7" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="657.3" cy="473.9" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="741.8" cy="470.4" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="826.4" cy="465.5" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="910.9" cy="452.7" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="995.5" cy="488.2" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<circle cx="1080.0" cy="483.9" r="7" fill="#e76624" stroke="#0b0f17" stroke-width="3"/>
+<text x="1098" y="492.9" fill="#e8edf7" font-size="26" font-weight="600">2020</text>
+</g></svg>
