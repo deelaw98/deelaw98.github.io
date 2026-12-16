@@ -582,3 +582,55 @@ made in response.
   - No sideways scrolling, and all images load.
   - The card opens the page, and all internal links on the page work.
   - Every section becomes visible after scrolling.
+
+---
+
+## Entry 8: Sixth and seventh work items, two photography galleries
+
+### Prompt (summary of the user's step 7 message)
+
+> Step 7: add two photography work items from 7 photos I took myself on my phone.
+> Privacy first: remove ALL metadata from every photo (especially GPS location, date and
+> device data) before adding it to the repository, and confirm that the files in images/
+> contain no GPS or EXIF data. Resize and compress them for the web (keep them sharp).
+>
+> - Item A: "By the sea: Mykonos". Two photos in Mykonos, Greece: the seaside terrace at
+>   sunset with a cruise ship in the distance, and the white terrace with a wooden table
+>   and a sea view in bright daylight.
+> - Item B: "City views: London and Paris". Five photos: the Eiffel Tower at night from
+>   the Champ de Mars, Paris; the lit footbridge in St James's Park, London; a rainy
+>   street at night in King's Cross, London; a concert at The Water Rats, London, under
+>   red lights; looking up through a glass roof in Soho, London.
+> - For each item: a short intro (2 or 3 sentences) saying these are my own photos and
+>   what I like to capture (light, color, and views framed by buildings), and a short
+>   caption per photo with the place above. No dates, no places not listed.
+> - A clean gallery: large images, tap or click to open full size, one photo per row on
+>   a phone with no sideways scrolling.
+> - Two home page cards tagged "Photography", using the Mykonos sunset terrace and the
+>   Eiffel Tower. Add a log entry. Check for private files, location data and
+>   placeholder text, merge, and say what to check.
+
+### What was made in step 7
+
+- **Photos in `images/`** (seven gallery photos, all 952 x 1269 pixels, WebP):
+  - `photo-mykonos-sunset-terrace.webp`, `photo-mykonos-daylight-terrace.webp`
+  - `photo-paris-eiffel-tower-night.webp`, `photo-london-st-james-park-footbridge.webp`,
+    `photo-london-kings-cross-rain.webp`, `photo-london-water-rats-concert.webp`,
+    `photo-london-soho-glass-roof.webp`
+  - Two card crops: `photo-mykonos-sunset-terrace-card.webp` (sea, terrace and cruise
+    ship) and `photo-paris-eiffel-tower-night-card.webp`.
+- **Metadata removed:** each photo was converted to sRGB, then rebuilt from its raw
+  pixels only, so no EXIF, GPS, date, device, XMP or colour-profile data is carried over.
+  Saved as WebP at quality 86. A check of every file's internal chunks shows image data
+  only (`VP8`), no EXIF and no GPS fields.
+- **`projects/photography-mykonos.html`** and **`projects/photography-london-paris.html`:**
+  a short intro, a tap-to-enlarge hint and a gallery. Each photo links to its full-size
+  file and has a caption with the place above a few words on what is visible. No dates
+  and no other places.
+- **`assets/css/style.css`:** gallery styles. Two large columns on wide screens, one
+  photo per row on a phone, rounded frames and a gentle zoom on hover (off when the
+  visitor prefers reduced motion).
+- **`index.html`:** two cards tagged "Photography".
+- **Checks:** at 320px and 1280px in a headless browser, in both themes.
+  - No sideways scrolling, one photo per row on a phone, and all images load.
+  - The cards open the right pages, and every section becomes visible after scrolling.

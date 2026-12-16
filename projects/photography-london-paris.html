@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City views: London and Paris | Waleed Almahamood</title>
+  <meta name="description" content="Photographs of London and Paris streets, parks and a live show, mostly at night.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f17">
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.className = "js";
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      root.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-brand" href="../index.html">Waleed Almahamood</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <section class="hero">
+        <div class="container">
+          <a class="back-link" href="../index.html#work">&larr; All work</a>
+          <span class="eyebrow">Photography</span>
+          <h1>City views: London and Paris</h1>
+          <p class="lead">Photographs of London and Paris streets, parks and a live show, mostly at night.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="prose photo-intro">
+            <p>
+              These are my own photos, taken on my phone in London and Paris, mostly at night. I like
+              to capture light, color, and views framed by buildings: a lit tower, street lights on
+              wet paving, a stage under red lights and the sky seen through a glass roof.
+            </p>
+            <p class="photo-hint">Tap or click a photo to open it at full size.</p>
+          </div>
+          <div class="photo-grid">
+            <figure class="photo">
+              <a href="../images/photo-paris-eiffel-tower-night.webp">
+                <img src="../images/photo-paris-eiffel-tower-night.webp" width="952" height="1269" loading="lazy"
+                     alt="The Eiffel Tower lit up at night, seen across the lawn of the Champ de Mars, with rows of lit trees on both sides.">
+              </a>
+              <figcaption>
+                <span class="photo-place">Champ de Mars, Paris</span>
+                The Eiffel Tower lit up at night, seen across the lawn, with rows of lit trees on both sides.
+              </figcaption>
+            </figure>
+            <figure class="photo">
+              <a href="../images/photo-london-st-james-park-footbridge.webp">
+                <img src="../images/photo-london-st-james-park-footbridge.webp" width="952" height="1269" loading="lazy"
+                     alt="The lit footbridge at night in St James&#39;s Park, London, with fallen leaves on the path and bare branches above.">
+              </a>
+              <figcaption>
+                <span class="photo-place">St James's Park, London</span>
+                The footbridge at night under street lamps, with fallen leaves on the path and branches above.
+              </figcaption>
+            </figure>
+            <figure class="photo">
+              <a href="../images/photo-london-kings-cross-rain.webp">
+                <img src="../images/photo-london-kings-cross-rain.webp" width="952" height="1269" loading="lazy"
+                     alt="A rainy street at night in King&#39;s Cross, London, with wet paving reflecting the street lights and people with umbrellas.">
+              </a>
+              <figcaption>
+                <span class="photo-place">King's Cross, London</span>
+                A rainy street at night. The wet paving reflects the street lights and the lit office windows.
+              </figcaption>
+            </figure>
+            <figure class="photo">
+              <a href="../images/photo-london-water-rats-concert.webp">
+                <img src="../images/photo-london-water-rats-concert.webp" width="952" height="1269" loading="lazy"
+                     alt="A concert on the stage of The Water Rats in London under red lights, with a singer in a sparkling suit and a bass player.">
+              </a>
+              <figcaption>
+                <span class="photo-place">The Water Rats, London</span>
+                A concert under red stage lights, with a singer in a sparkling suit and a bass player.
+              </figcaption>
+            </figure>
+            <figure class="photo">
+              <a href="../images/photo-london-soho-glass-roof.webp">
+                <img src="../images/photo-london-soho-glass-roof.webp" width="952" height="1269" loading="lazy"
+                     alt="Looking up through a glass roof in Soho, London, at clouds, blue sky and the surrounding buildings.">
+              </a>
+              <figcaption>
+                <span class="photo-place">Soho, London</span>
+                Looking up through a glass roof at clouds, blue sky and the surrounding brick buildings.
+              </figcaption>
+            </figure>
+          </div>
+          <p><a class="back-link" href="../index.html#work">&larr; Back to all work</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Waleed Almahamood</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/waleedalmahmood" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="mailto:wal.almahmood@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
