@@ -634,3 +634,69 @@ made in response.
 - **Checks:** at 320px and 1280px in a headless browser, in both themes.
   - No sideways scrolling, one photo per row on a phone, and all images load.
   - The cards open the right pages, and every section becomes visible after scrolling.
+
+---
+
+## Entry 9: Eighth work item, "Chicago Rideshare Trips Before and After COVID-19"
+
+### Prompt (summary of the user's step 8 message)
+
+> Keep the photos as they are; no blurring or cropping needed.
+>
+> Step 8: add the eighth work item from my attached notebook (BDI 475 Case Study 4,
+> Chicago rideshare trips). Use only its saved outputs; do not rerun the analysis and do
+> not invent numbers. Decode the saved Plotly JSON and redraw the charts in the site's
+> style (same numbers, clear titles, axis labels with units, formatted values).
+>
+> - Item: "Chicago Rideshare Trips Before and After COVID-19", with the given one-line
+>   description. Course BDI 475 / ACCY 593, Gies, Fall 2026, Case Study 4. Say clearly
+>   that it was a guided assignment: the course provided the questions, hints and some
+>   starter code; I wrote the analysis code and produced the charts. Write the findings
+>   fresh (do not copy the notebook's "Interpreting" notes). Leave out the instructor's
+>   email and the cover image.
+> - Data: Transportation Network Providers trips, City of Chicago, Chicago Data Portal;
+>   a course-provided random sample of about 1% of 2019 and 2020 trips (1,388,193 trips,
+>   15 columns). Tools: Python, pandas, Plotly.
+> - Five sections, each with the question, a redrawn chart or small table, and one or
+>   two sentences: total trips; monthly trips; tip percent; July 4th 5-6 PM duration vs
+>   distance (no shared trips in 2020); top 20 pickup areas. At most one short code
+>   snippet with a plain-English explanation. End with 2 or 3 sentences of "What I
+>   learned".
+> - Do not add the .ipynb file. Add a "Data analytics" card using the monthly trips chart.
+>   Phone support, log entry, check for private files, other email addresses and
+>   placeholder text, merge, and say what to check.
+
+### What was made in step 8
+
+- **Data taken from the notebook's saved outputs only** (nothing was rerun). The Plotly
+  outputs store their arrays in base64, which a small script decoded. Checks: the monthly
+  counts add up to 966,346 (2019) and 421,847 (2020), and the 20 pickup areas add up to
+  1,084,442 trips, all matching the printed outputs.
+- **`projects/chicago-rideshare-trips.html`:** the project page.
+  - A "My part" box saying it was a guided assignment and what I did.
+  - The data source and a note that counts are for the 1% sample.
+  - Five sections: key numbers for total trips; line charts of monthly trips and of tips
+    as a percent of fares; side-by-side scatter plots for July 4th, 5-6 PM (143 trips in
+    2019, 26 of them shared; 66 in 2020, none shared); and two bar charts for the top 20
+    pickup areas (Near North Side busiest with 237,605 trips; O'Hare highest average trip
+    total, $36.51).
+  - Each chart has a title, axis labels with units, a legend where there are two groups,
+    values on hover or tap, and a data table (a summary table for the scatter plots).
+  - One code snippet: the pickup-area groupby I wrote, with a plain-English
+    explanation. The monthly groupby was not used because the course provided that code.
+  - The scatter plots show trip duration in minutes (the notebook has seconds; the
+    tooltip shows both).
+  - Not included: the instructor's email, the cover image, the notebook's
+    "Interpreting" notes and the `.ipynb` file.
+- **`assets/js/charts.js`:** a small script, with no library, that draws line, scatter and
+  bar charts as SVG at the real width of the screen, so labels stay readable on a phone.
+  The charts redraw when the theme changes.
+- **`assets/css/style.css`:** chart, tooltip, legend, data table and code block styles,
+  plus two chart colors per theme (blue and orange) that passed a color-blind check in
+  both themes.
+- **`images/chicago-rideshare-monthly-trips-card.svg`:** the card image, a dark-style
+  line chart of monthly trips drawn from the same numbers.
+- **`index.html`:** eighth card, tagged "Data analytics". **`README.md`:** lists `charts.js`.
+- **Checks:** at 320px and 1280px in a headless browser, in both themes.
+  - No sideways scrolling, every chart is drawn, no script errors or missing files.
+  - The card opens the page, and the hover tooltip shows the right values.

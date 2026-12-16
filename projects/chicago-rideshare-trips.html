@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chicago Rideshare Trips Before and After COVID-19 | Waleed Almahamood</title>
+  <meta name="description" content="A Python and pandas analysis of 1.39 million sampled Chicago Uber and Lyft trips in 2019 and 2020.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f17">
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.className = "js";
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      root.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-brand" href="../index.html">Waleed Almahamood</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <section class="hero">
+        <div class="container">
+          <a class="back-link" href="../index.html#work">&larr; All work</a>
+          <span class="eyebrow">Data analytics &middot; Python</span>
+          <h1>Chicago Rideshare Trips Before and After COVID-19</h1>
+          <p class="lead">
+            A Python and pandas analysis of 1.39 million sampled Chicago Uber and Lyft trips in
+            2019 and 2020.
+          </p>
+
+          <dl class="project-meta">
+            <div>
+              <dt>Course</dt>
+              <dd>BDI 475 / ACCY 593 (Introduction to Data Analytics Applications in Business), Gies College of Business</dd>
+            </div>
+            <div>
+              <dt>Term</dt>
+              <dd>Fall 2026, Case Study 4</dd>
+            </div>
+            <div>
+              <dt>Type</dt>
+              <dd>Guided course assignment</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container prose">
+          <h2>About this project</h2>
+          <p>
+            How did COVID-19 change rideshare trips in Chicago? I compared trips in 2019 and 2020:
+            how many there were, how they changed month by month, how much passengers tipped, what
+            trips looked like on the evening of July 4th, and where trips started.
+          </p>
+          <div class="callout">
+            <p class="callout-label">My part</p>
+            <p>
+              This was a guided course assignment. The course provided the questions, hints and
+              some starter code. I wrote the analysis code in Python and pandas and produced the
+              charts in Plotly. The charts on this page are redrawn from my notebook's saved
+              results, with the same numbers.
+            </p>
+          </div>
+
+          <h2>The data</h2>
+          <ul>
+            <li>
+              Transportation Network Providers trips, published by the City of Chicago on the
+              <a href="https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips/m6dm-c72p" rel="noopener" target="_blank">Chicago Data Portal</a>.
+            </li>
+            <li>
+              The course provided a random sample of about 1% of trips, for 2019 and 2020 only:
+              <strong>1,388,193 trips</strong> and 15 columns, such as start time, trip length in
+              seconds and miles, pickup and drop-off area, fare, tip and trip total.
+            </li>
+            <li>Because it is a sample, the counts on this page are trips in the sample, not all trips in Chicago.</li>
+            <li>Point at a chart (or tap it on a phone) to see exact values. Each chart also has a data table.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="chart-list">
+
+            <section class="chart-block" aria-labelledby="q1">
+              <h2 id="q1">1. How many trips were there in each year?</h2>
+              <div class="stat-grid">
+                <div class="stat">
+                  <p class="stat-value">966,346</p>
+                  <p class="stat-label">Trips in 2019</p>
+                </div>
+                <div class="stat">
+                  <p class="stat-value">421,847</p>
+                  <p class="stat-label">Trips in 2020</p>
+                </div>
+                <div class="stat">
+                  <p class="stat-value stat-value-alert">&minus;56.3%</p>
+                  <p class="stat-label">Change from 2019 to 2020</p>
+                </div>
+              </div>
+              <p>
+                The sample has 966,346 trips in 2019 and 421,847 in 2020.
+                <strong>The number of trips fell by 56.3%</strong>: 2020 had fewer than half as
+                many trips as 2019.
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="q2">
+              <h2 id="q2">2. How did monthly trips change?</h2>
+              <figure class="viz" data-chart="line" data-source="data-monthly-trips" aria-labelledby="q2-title">
+                <p class="viz-title" id="q2-title">Trips per month, 2019 vs 2020</p>
+                <ul class="viz-legend" aria-hidden="true">
+                  <li><span class="viz-swatch viz-swatch-line"></span>2019</li>
+                  <li><span class="viz-swatch viz-swatch-line viz-swatch-2"></span>2020</li>
+                </ul>
+                <p class="viz-axis">Number of trips (K = thousand)</p>
+                <div class="viz-plot" role="img" aria-label="Line chart of trips per month. 2019 stays between about 76,500 and 89,700 trips every month. 2020 matches 2019 in January and February, falls to 45,565 in March and 12,612 in April, rises to 33,488 by October and falls to 24,501 in November."></div>
+                <p class="viz-axis viz-axis-x">Month</p>
+                <details class="data-table">
+                <summary>Show the data as a table</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption class="visually-hidden">Trips per month in 2019 and 2020</caption>
+                    <thead><tr><th scope="col">Month</th><th scope="col">2019</th><th scope="col">2020</th></tr></thead>
+                    <tbody><tr><td>January</td><td>77,313</td><td>76,255</td></tr><tr><td>February</td><td>77,374</td><td>78,726</td></tr><tr><td>March</td><td>89,688</td><td>45,565</td></tr><tr><td>April</td><td>79,829</td><td>12,612</td></tr><tr><td>May</td><td>84,168</td><td>15,618</td></tr><tr><td>June</td><td>80,349</td><td>22,092</td></tr><tr><td>July</td><td>79,007</td><td>28,129</td></tr><tr><td>August</td><td>81,141</td><td>29,010</td></tr><tr><td>September</td><td>76,516</td><td>30,265</td></tr><tr><td>October</td><td>82,129</td><td>33,488</td></tr><tr><td>November</td><td>79,395</td><td>24,501</td></tr><tr><td>December</td><td>79,437</td><td>25,586</td></tr></tbody>
+                  </table>
+                </div>
+              </details>
+              </figure>
+              <script type="application/json" id="data-monthly-trips">{"format":"int","series":[{"name":"2019","values":[77313,77374,89688,79829,84168,80349,79007,81141,76516,82129,79395,79437]},{"name":"2020","values":[76255,78726,45565,12612,15618,22092,28129,29010,30265,33488,24501,25586]}]}</script>
+              <p>
+                January and February 2020 were close to 2019 (76,255 and 78,726 trips, against
+                77,313 and 77,374). <strong>The drop started in March 2020</strong>, with 45,565
+                trips against 89,688 in March 2019. <strong>April 2020 was the lowest month</strong>,
+                with 12,612 trips against 79,829 in April 2019. Trips then rose every month to
+                33,488 in October, and fell again to 24,501 in November.
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="q3">
+              <h2 id="q3">3. Did passengers tip more or less?</h2>
+              <figure class="viz" data-chart="line" data-source="data-tip-pct" aria-labelledby="q3-title">
+                <p class="viz-title" id="q3-title">Average tip as a percent of fare, by month</p>
+                <ul class="viz-legend" aria-hidden="true">
+                  <li><span class="viz-swatch viz-swatch-line"></span>2019</li>
+                  <li><span class="viz-swatch viz-swatch-line viz-swatch-2"></span>2020</li>
+                </ul>
+                <p class="viz-axis">Tips as a percent of fares</p>
+                <div class="viz-plot" role="img" aria-label="Line chart of monthly tips as a percent of fares. 2019 ranges from 4.5% in February to 5.8% in September. 2020 starts higher, at 5.2% in January and 5.1% in February, drops to 2.9% in April and stays between 3.7% and 4.7% for the rest of the year."></div>
+                <p class="viz-axis viz-axis-x">Month</p>
+                <details class="data-table">
+                <summary>Show the data as a table</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption class="visually-hidden">Tips as a percent of fares, by month, in 2019 and 2020</caption>
+                    <thead><tr><th scope="col">Month</th><th scope="col">2019</th><th scope="col">2020</th></tr></thead>
+                    <tbody><tr><td>January</td><td>4.8%</td><td>5.2%</td></tr><tr><td>February</td><td>4.5%</td><td>5.1%</td></tr><tr><td>March</td><td>4.8%</td><td>4.6%</td></tr><tr><td>April</td><td>4.8%</td><td>2.9%</td></tr><tr><td>May</td><td>4.9%</td><td>3.8%</td></tr><tr><td>June</td><td>5.3%</td><td>4.7%</td></tr><tr><td>July</td><td>5.5%</td><td>4.3%</td></tr><tr><td>August</td><td>5.6%</td><td>3.7%</td></tr><tr><td>September</td><td>5.8%</td><td>4.0%</td></tr><tr><td>October</td><td>5.6%</td><td>4.1%</td></tr><tr><td>November</td><td>5.3%</td><td>4.1%</td></tr><tr><td>December</td><td>5.5%</td><td>4.0%</td></tr></tbody>
+                  </table>
+                </div>
+              </details>
+              </figure>
+              <script type="application/json" id="data-tip-pct">{"format":"pct1","series":[{"name":"2019","values":[0.04825,0.04535,0.04756,0.04779,0.04944,0.05267,0.05536,0.05645,0.05838,0.05631,0.05296,0.05457]},{"name":"2020","values":[0.05204,0.05051,0.04558,0.02881,0.03759,0.04691,0.04297,0.03715,0.0401,0.0408,0.04088,0.04013]}]}</script>
+              <p>
+                For each month, I divided the total tips by the total fares. In 2019 this stayed
+                between 4.5% (February) and 5.8% (September). In January and February 2020 it was
+                higher than a year earlier (5.2% and 5.1%). <strong>From March 2020 on, it was lower
+                than in the same month of 2019 every month</strong>, with the lowest point in
+                April 2020: 2.9%, against 4.8% in April 2019.
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="q4">
+              <h2 id="q4">4. What did trips look like on July 4th, 5&ndash;6 PM?</h2>
+              <figure class="viz" data-chart="scatter" data-source="data-july-fourth" aria-labelledby="q4-title">
+                <p class="viz-title" id="q4-title">Trip duration vs distance, trips starting July 4th between 5 and 6 PM</p>
+                <ul class="viz-legend" aria-hidden="true">
+                  <li><span class="viz-swatch"></span>Not shared</li>
+                  <li><span class="viz-swatch viz-swatch-2"></span>Shared (pooled) trip allowed</li>
+                  <li>Larger circle = higher trip total</li>
+                </ul>
+                <p class="viz-axis">Trip distance (miles)</p>
+                <div class="viz-plot" role="img" aria-label="Two scatter plots of trip duration in minutes against distance in miles. July 4, 2019 has 143 trips, 26 of them shared. July 4, 2020 has 66 trips and none of them shared. In both years, longer trips tend to cover more miles."></div>
+                <p class="viz-axis viz-axis-x">Trip duration (minutes)</p>
+                <details class="data-table">
+                  <summary>Show a summary table</summary>
+                  <div class="table-scroll">
+                    <table>
+                      <caption class="visually-hidden">Trips starting on July 4th between 5 and 6 PM</caption>
+                      <thead><tr><th scope="col">Year</th><th scope="col">Trips</th><th scope="col">Shared (pooled) allowed</th><th scope="col">Not shared</th></tr></thead>
+                      <tbody>
+                        <tr><td>2019</td><td>143</td><td>26</td><td>117</td></tr>
+                        <tr><td>2020</td><td>66</td><td>0</td><td>66</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </figure>
+              <script type="application/json" id="data-july-fourth">{"xMax":31.4,"yMax":18.2,"sizeMax":58.08,"groups":["Not shared","Shared (pooled) allowed"],"panels":[{"year":"2019","title":"July 4, 2019: 143 trips","points":[[610,2.0,7.55,0],[270,1.2,7.55,0],[1687,7.3,17.55,0],[943,4.7,12.55,0],[675,2.7,10.05,0],[199,1.0,5.05,0],[625,2.7,16.35,0],[755,2.1,10.05,0],[499,2.1,7.55,0],[1078,4.6,12.55,0],[1031,4.4,15.55,0],[506,2.2,7.55,0],[540,1.2,12.55,0],[524,1.7,7.55,0],[442,2.2,7.55,0],[1040,5.5,12.55,0],[274,0.8,5.05,0],[703,3.0,10.05,0],[391,1.6,7.55,0],[1657,7.0,30.35,0],[856,3.9,12.55,0],[1032,2.8,12.55,0],[469,1.6,7.55,0],[639,1.1,8.55,0],[589,4.5,10.05,0],[444,1.2,9.55,0],[259,0.8,5.05,0],[1810,6.8,17.55,0],[656,3.0,10.05,0],[1351,10.8,20.05,0],[950,6.9,15.05,0],[478,1.3,7.55,0],[943,5.1,12.55,0],[659,2.7,10.05,0],[500,1.9,12.55,0],[414,2.2,8.55,0],[832,1.2,10.05,0],[1004,2.4,10.05,0],[1466,11.0,30.24,0],[288,0.9,7.55,0],[553,2.8,12.05,0],[785,3.7,12.55,0],[1146,6.3,15.05,0],[947,2.8,10.05,0],[1390,10.3,20.05,0],[836,6.1,12.55,0],[651,2.6,10.05,0],[201,0.6,5.05,0],[598,1.9,12.05,0],[678,5.4,12.55,0],[634,2.2,11.05,0],[822,4.1,12.55,0],[301,0.6,5.05,0],[1143,5.5,15.05,0],[562,2.4,10.05,0],[778,3.4,16.16,0],[1181,13.8,25.05,0],[613,3.0,10.05,0],[1101,10.8,17.55,0],[773,4.3,12.55,0],[1212,7.2,17.55,0],[476,1.0,7.55,0],[1216,6.6,16.05,0],[1323,10.8,25.05,0],[318,1.1,7.55,0],[137,0.7,5.05,0],[834,4.1,10.05,0],[927,4.2,12.55,0],[1325,8.8,17.55,0],[571,2.0,8.55,0],[519,1.9,7.55,0],[1099,10.2,17.55,0],[1402,6.8,17.55,0],[1089,2.3,9.55,0],[538,2.6,10.05,0],[772,2.1,15.35,0],[1327,10.2,20.55,0],[582,2.2,13.05,0],[207,0.7,5.05,0],[1058,5.7,10.05,0],[704,5.3,12.55,0],[1182,9.9,18.55,0],[873,3.8,12.55,0],[1112,4.8,22.55,0],[360,1.6,7.55,0],[542,2.3,9.55,0],[993,5.9,12.55,0],[1259,7.2,15.05,0],[611,1.5,11.16,0],[487,1.8,10.05,0],[1135,3.2,14.55,0],[856,7.9,17.05,0],[252,0.7,5.05,0],[739,3.2,10.05,0],[1144,11.6,20.05,0],[844,4.2,12.55,0],[1177,8.6,17.55,0],[307,1.6,9.55,0],[985,3.9,12.55,0],[673,2.1,10.05,0],[620,5.0,10.05,0],[1193,13.3,20.05,0],[912,2.4,12.05,0],[950,4.1,10.05,0],[763,4.2,12.55,0],[1310,5.3,20.05,0],[1159,7.6,17.55,0],[250,0.8,7.55,0],[392,1.0,7.55,0],[578,1.7,7.55,0],[805,3.2,10.05,0],[384,1.6,7.55,0],[529,2.5,10.05,0],[729,2.4,10.05,0],[965,4.4,14.55,0],[348,1.0,7.55,0],[1101,17.6,27.55,0],[1155,7.1,15.0,1],[248,0.8,2.55,1],[1339,10.6,23.0,1],[1444,9.7,10.0,1],[668,1.4,7.5,1],[434,1.1,5.0,1],[551,2.0,5.0,1],[265,0.9,7.5,1],[1208,6.7,12.55,1],[1757,10.4,15.05,1],[546,2.6,10.0,1],[1046,1.9,12.5,1],[598,1.9,7.55,1],[245,1.1,5.05,1],[751,2.6,7.55,1],[815,2.2,7.55,1],[240,0.7,3.22,1],[648,3.7,10.05,1],[1259,5.4,10.72,1],[725,4.2,5.05,1],[669,3.0,5.05,1],[736,4.5,10.0,1],[1302,10.1,7.55,1],[154,0.8,5.05,1],[768,3.4,10.0,1],[300,1.2,7.5,1]]},{"year":"2020","title":"July 4, 2020: 66 trips","points":[[821,5.8,15.58,0],[446,1.6,8.08,0],[1293,7.8,25.58,0],[884,3.4,10.58,0],[657,2.3,10.58,0],[337,1.8,10.58,0],[632,3.1,10.58,0],[834,6.6,13.08,0],[426,1.9,8.08,0],[420,1.6,8.08,0],[442,2.2,13.08,0],[341,2.5,8.08,0],[502,2.2,8.08,0],[434,2.2,12.08,0],[552,4.6,23.88,0],[556,1.4,8.08,0],[674,3.2,10.58,0],[635,5.4,13.08,0],[850,3.3,10.58,0],[1018,7.7,25.58,0],[1267,18.2,58.08,0],[591,4.2,13.58,0],[348,1.5,8.08,0],[1884,16.9,30.58,0],[552,3.4,10.58,0],[1698,4.7,15.58,0],[461,2.3,8.08,0],[603,2.4,10.58,0],[354,2.1,8.08,0],[1621,17.0,36.58,0],[765,4.1,13.08,0],[1046,4.3,13.08,0],[1363,9.1,18.08,0],[463,1.7,8.08,0],[636,3.6,11.58,0],[244,0.8,8.08,0],[340,1.2,8.08,0],[415,1.5,18.88,0],[1294,8.5,18.08,0],[468,1.2,8.08,0],[1216,5.4,18.08,0],[1591,9.8,25.58,0],[502,2.0,8.08,0],[420,2.1,8.08,0],[313,1.1,8.08,0],[1612,16.0,30.58,0],[935,5.6,13.08,0],[354,0.7,8.08,0],[688,2.3,13.58,0],[608,3.5,13.08,0],[1013,5.6,20.58,0],[364,1.0,8.08,0],[526,1.8,8.08,0],[615,2.2,11.58,0],[1324,15.2,23.08,0],[653,3.7,10.58,0],[663,6.8,13.08,0],[390,2.8,8.08,0],[143,0.5,5.58,0],[403,1.9,8.08,0],[1070,4.9,13.08,0],[396,1.7,8.08,0],[916,10.1,18.08,0],[915,3.6,13.08,0],[441,1.5,8.08,0],[728,2.7,10.58,0]]}]}</script>
+              <p>
+                Each circle is one trip in the sample. In both years, longer trips generally cover
+                more miles. The sample has 143 trips on July 4, 2019 in this hour and 66 on
+                July 4, 2020. <strong>In 2019, 26 of the trips allowed a shared (pooled) ride; in
+                2020, no shared trips appear at all.</strong>
+              </p>
+            </section>
+
+            <section class="chart-block" aria-labelledby="q5">
+              <h2 id="q5">5. Where did trips start?</h2>
+              <p class="chart-question">
+                The 20 pickup areas with the most trips in 2019 and 2020 together. These 20 areas
+                account for 1,084,442 of the 1,388,193 trips.
+              </p>
+              <div class="chart-pair">
+                <figure class="viz" data-chart="bar" data-source="data-area-trips" aria-labelledby="q5a-title">
+                  <p class="viz-title" id="q5a-title">Number of trips by pickup area</p>
+                  <p class="viz-axis">Trips, 2019 and 2020 combined</p>
+                  <div class="viz-plot" role="img" aria-label="Bar chart of trips for the top 20 pickup areas. Near North Side leads with 237,605 trips, followed by Loop (126,746) and Near West Side (126,113). South Shore is 20th with 14,176."></div>
+                </figure>
+                <figure class="viz" data-chart="bar" data-source="data-area-total" aria-labelledby="q5b-title">
+                  <p class="viz-title" id="q5b-title">Average trip total by pickup area</p>
+                  <p class="viz-axis">Average trip total per trip, US dollars</p>
+                  <div class="viz-plot" role="img" aria-label="Bar chart of the average trip total for the same 20 pickup areas. O'Hare is highest at $36.51, followed by Near South Side at $15.21. West Town is lowest at $12.04."></div>
+                </figure>
+              </div>
+              <details class="data-table">
+                <summary>Show the data as a table</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption class="visually-hidden">Trips and average trip total for the top 20 pickup areas</caption>
+                    <thead><tr><th scope="col">Pickup area</th><th scope="col">Trips</th><th scope="col">Average trip total</th></tr></thead>
+                    <tbody><tr><td>Near North Side</td><td>237,605</td><td>$12.99</td></tr><tr><td>Loop</td><td>126,746</td><td>$13.99</td></tr><tr><td>Near West Side</td><td>126,113</td><td>$12.39</td></tr><tr><td>Lake View</td><td>99,984</td><td>$12.98</td></tr><tr><td>West Town</td><td>93,144</td><td>$12.04</td></tr><tr><td>Lincoln Park</td><td>81,713</td><td>$12.17</td></tr><tr><td>Logan Square</td><td>54,222</td><td>$12.39</td></tr><tr><td>Uptown</td><td>32,648</td><td>$13.25</td></tr><tr><td>O&#x27;Hare</td><td>30,701</td><td>$36.51</td></tr><tr><td>Near South Side</td><td>30,067</td><td>$15.21</td></tr><tr><td>Edgewater</td><td>21,689</td><td>$13.87</td></tr><tr><td>Hyde Park</td><td>21,303</td><td>$14.52</td></tr><tr><td>Lower West Side</td><td>18,226</td><td>$12.59</td></tr><tr><td>North Center</td><td>17,967</td><td>$13.46</td></tr><tr><td>Austin</td><td>16,851</td><td>$13.25</td></tr><tr><td>Avondale</td><td>16,425</td><td>$12.62</td></tr><tr><td>Lincoln Square</td><td>15,265</td><td>$13.49</td></tr><tr><td>Rogers Park</td><td>15,027</td><td>$14.50</td></tr><tr><td>Irving Park</td><td>14,570</td><td>$13.33</td></tr><tr><td>South Shore</td><td>14,176</td><td>$13.81</td></tr></tbody>
+                  </table>
+                </div>
+              </details>
+              <script type="application/json" id="data-area-trips">{"format":"int","valueName":"Trips","labels":["Austin","Avondale","Edgewater","Hyde Park","Irving Park","Lake View","Lincoln Park","Lincoln Square","Logan Square","Loop","Lower West Side","Near North Side","Near South Side","Near West Side","North Center","O'Hare","Rogers Park","South Shore","Uptown","West Town"],"values":[16851,16425,21689,21303,14570,99984,81713,15265,54222,126746,18226,237605,30067,126113,17967,30701,15027,14176,32648,93144],"highlight":["Near North Side"]}</script>
+              <script type="application/json" id="data-area-total">{"format":"usd2","valueName":"Average trip total","labels":["Austin","Avondale","Edgewater","Hyde Park","Irving Park","Lake View","Lincoln Park","Lincoln Square","Logan Square","Loop","Lower West Side","Near North Side","Near South Side","Near West Side","North Center","O'Hare","Rogers Park","South Shore","Uptown","West Town"],"values":[13.246272624770043,12.623803348554034,13.867470146157038,14.523998967281603,13.326660260809884,12.977295467274763,12.166492969294971,13.492380609236816,12.385964921987386,13.99299646537169,12.587751015033469,12.991845331537636,15.205972661056972,12.38812612498315,13.461234485445539,36.512172893391096,14.499324549144873,13.812966281038376,13.25041564567508,12.044253306707892],"highlight":["O'Hare"]}</script>
+              <p>
+                <strong>Near North Side is the busiest pickup area, with 237,605 trips</strong>,
+                almost twice as many as the next two, Loop (126,746) and Near West Side (126,113).
+                <strong>Trips from O'Hare have the highest average trip total, $36.51</strong>, more
+                than twice the next highest area, Near South Side ($15.21). The trip total is the
+                fare plus the tip and any additional charges.
+              </p>
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container prose">
+          <h2>A look at the code</h2>
+          <p>
+            This is the code I wrote for the pickup-area summary in question 5. It groups the trips
+            from the top 20 areas by pickup area, counts the trips in each group, and takes the
+            average trip total.
+          </p>
+<pre class="code-block"><code>df_by_pickup_area = (
+    df_filtered.groupby("pickup_area", as_index=False)
+    .agg({"start": "count", "trip_total": "mean"})
+    .rename(columns={"start": "num_trips"})
+)</code></pre>
+          <p>
+            In plain English: <code>groupby</code> puts all trips with the same pickup area
+            together; <code>agg</code> counts the trips (by counting start times) and averages the
+            trip total in each group; and <code>rename</code> gives the count a clear name,
+            <code>num_trips</code>. The result is one row per pickup area, which is what the two
+            bar charts show.
+          </p>
+
+          <h2>What I learned</h2>
+          <p>
+            Comparing the same months across two years makes a sudden change easy to see and
+            hard to miss. A few lines of pandas can turn more than a million rows into a small
+            table that answers one clear question. And a count alone does not tell the whole
+            story: looking at averages, such as tips or trip totals, shows changes that the
+            number of trips does not.
+          </p>
+
+          <h2>Tools</h2>
+          <ul class="tag-list">
+            <li>Python</li>
+            <li>pandas</li>
+            <li>Plotly</li>
+          </ul>
+
+          <h2>Data credit</h2>
+          <p>
+            Transportation Network Providers &ndash; Trips, City of Chicago,
+            <a href="https://data.cityofchicago.org/" rel="noopener" target="_blank">Chicago Data Portal</a>.
+            A random sample of about 1% of 2019 and 2020 trips, provided by the course.
+          </p>
+
+          <p><a class="back-link" href="../index.html#work">&larr; Back to all work</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Waleed Almahamood</p>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/waleedalmahmood" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="mailto:wal.almahmood@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
