@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="My MSBA journey: from finance to analytics">
+  <defs>
+    <radialGradient id="glow" cx="0.85" cy="0.05" r="0.9">
+      <stop offset="0" stop-color="#4f9cff" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#4f9cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#0b0f17"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g font-family="Space Grotesk, Inter, Segoe UI, Helvetica, Arial, sans-serif">
+    <rect x="80" y="96" width="40" height="4" rx="2" fill="#4f9cff"/>
+    <text x="136" y="106" fill="#4f9cff" font-size="26" font-weight="600" letter-spacing="3">BLOG</text>
+    <text x="80" y="230" fill="#e8edf7" font-size="76" font-weight="700" letter-spacing="-2">My MSBA journey:</text>
+    <text x="80" y="320" fill="#e8edf7" font-size="76" font-weight="700" letter-spacing="-2">from finance</text>
+    <text x="80" y="410" fill="#e8edf7" font-size="76" font-weight="700" letter-spacing="-2">to analytics</text>
+    <text x="80" y="520" fill="#a1acc2" font-size="30" font-weight="500">Why I joined, what I learned, what was hard</text>
+  </g>
+  <!-- Graduation cap icon (decoration, not data) -->
+  <g transform="translate(830 150)" fill="none" stroke="#4f9cff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 90 L130 30 L260 90 L130 150 Z" fill="#131b2b"/>
+    <path d="M60 118 V185 C60 205 200 205 200 185 V118"/>
+    <path d="M250 95 V170"/>
+    <circle cx="250" cy="182" r="10" fill="#4f9cff" stroke="none"/>
+  </g>
+</svg>
