@@ -700,3 +700,57 @@ made in response.
 - **Checks:** at 320px and 1280px in a headless browser, in both themes.
   - No sideways scrolling, every chart is drawn, no script errors or missing files.
   - The card opens the page, and the hover tooltip shows the right values.
+
+---
+
+## Entry 10: Final review (proofreading, links and polish)
+
+### Prompt (summary of the user's final review message)
+
+> Final review round, as its own pull request titled "Final review: proofreading, links
+> and polish". Do not change any numbers or facts.
+>
+> 1. Proofread every page for spelling, grammar, consistent capitalization and tone; fix
+>    only wording.
+> 2. Check every link (internal links, the college-town site and repository, the Planet
+>    Fitness source links, LinkedIn and email); report broken ones and fix internal ones.
+> 3. Check that every image loads and has alt text, and that no page has placeholder
+>    text, leftover agent text or raw code dumps.
+> 4. Make the 8 project cards consistent (title length, one-line description, tag) and
+>    put the data and business items first on the home page.
+> 5. Check every page on a phone and a computer, in dark and light mode.
+> 6. Update README.md to list all 8 items and say the site was built with Claude Code on
+>    the web (Opus 5.5); make sure AGENT_LOG.md has an entry for every step.
+> List what changed, check for private files and placeholder text, merge, and say what
+> to check.
+
+### What was changed in the final review
+
+- **Home page order:** college town, Chicago rideshare, Fortune 1000, Planet Fitness, then
+  the AI agent article, the MSBA blog post and the two photography items.
+- **Cards:** all titles in sentence case. The Fortune 1000 card title was shortened to
+  "Fortune 1000 (2021): profit, size and sectors" and its tag changed from "Tableau" (a
+  tool) to "Data visualization". The Planet Fitness card description was shortened
+  (same facts). The Work intro now mentions writing and photography.
+- **Wording fixes (no facts changed):**
+  - Chicago rideshare and Fortune 1000 page titles in sentence case, and the matching
+    link text on the MSBA page.
+  - Fortune 1000: chart caption "profit of the top 20 companies by profit" reworded to
+    "the 20 companies with the highest profit".
+  - College town: "a broken map basemap" changed to "a broken basemap".
+  - Planet Fitness: term line punctuation, and "full-year 2025" in the sources.
+  - AI agent article: the course line now gives the full course name, like other pages.
+- **Removed:** a leftover HTML comment with instructions for adding cards (now in the
+  README instead).
+- **README.md:** a table of all eight items, a line saying the site was built with
+  Claude Code on the web (Opus 5.5), and how to add a work item.
+- **Checks:**
+  - All internal links and anchors resolve, all images exist and have alt text, and
+    there is no placeholder text. The only code on the site is the one short snippet on
+    the Chicago page.
+  - The college-town repository exists. The live sites, LinkedIn, the Chicago Data
+    Portal and the Planet Fitness sources could not be opened from the build environment
+    (its network blocks those sites), so they were left for a manual check.
+  - All 10 pages at 320px and 1280px, in both themes: no sideways scrolling, no text
+    smaller than 12px, every chart drawn, the phone menu opens, and no errors or
+    missing files.
